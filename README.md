@@ -1,20 +1,31 @@
 # PoE2 Steam Deck & Linux Trade Helper (Zero-Install Browser Workflow)
 
-A lightweight, zero-overlay price-checking & official Trade2 filter workflow for **Path of Exile 2 (1.0)** players on **Steam Deck (SteamOS Gaming Mode & Desktop Mode)**, **Bazzite**, **Arch**, and **Linux (Wayland/Gamescope)**.
+A lightweight, zero-overlay price-checking, official Trade2 filter, Waystone regex, and weapon DPS workflow for **Path of Exile 2 (1.0)** players on **Steam Deck (SteamOS Gaming Mode & Desktop Mode)**, **Bazzite**, **Arch**, **macOS**, and **Linux (Wayland/Gamescope)**.
 
-> **Live Zero-Install Web Tool:** **[https://poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search)**  
-> Unlimited free single-item checks & slot searches · Pure client-side parsing · No account, no login, no Electron overlay, no fake cached prices.
+> **Live Zero-Install Web Suite:** **[https://poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search)**  
+> Free browser toolkit · Unlimited single-item checks & slot searches · Pure client-side parsing · No account, no PoE login, no Electron/Overwolf overlay, no Decky Loader required, no fake cached prices.
 
 ---
 
 ## Why This Exists
 
-Windows price-checking overlays (Awakened PoE Trade, Exiled Exchange 2, Sidekick, etc.) rely on global X11/Windows hotkeys and transparent always-on-top windows. Under **SteamOS Gamescope** and **Wayland**:
-- Global hotkeys (`Ctrl+D` / `Alt+D`) get swallowed by Gamescope
-- Overlay windows steal game focus or render blank/black
-- Every Proton or SteamOS update risks breaking your prefix setup
+Windows price-checking overlays (**Awakened PoE Trade**, **Exiled Exchange 2**, **PoE Overlay II / Overwolf**, **Sidekick**) rely on global X11/Windows hotkeys and transparent always-on-top windows. Under **SteamOS Gamescope** and **Linux Wayland**:
+- Global hotkeys (`Ctrl+D` / `Alt+D`) get swallowed by Gamescope or blocked by Wayland window isolation
+- Overlay windows steal game focus, lag on handheld APUs, or render blank/black
+- Every Proton or SteamOS update risks breaking custom prefix or Decky Loader setups
 
-Instead of fighting overlays, **Path of Exile 2's official trade site (`pathofexile.com/trade2`)** accepts complete pre-built stat queries directly in a browser tab. This helper gives you a 1-second **Steam button switch** between PoE2 and a pre-configured zero-install filter builder.
+Instead of fighting overlays, **Path of Exile 2's official trade site (`pathofexile.com/trade2`)** accepts complete pre-built stat queries directly in a browser tab. This helper gives you a 1-second **Steam button switch** between PoE2 and a zero-install browser toolkit.
+
+---
+
+## Platform Comparison: PoE2 Budget vs Desktop Overlays
+
+| Solution | Steam Deck Gaming Mode | Linux Wayland / Gamescope | macOS / Console | Install / Runtime | PoE Account Login | Price Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| **PoE2 Budget (This Workflow)** | ✅ Native browser tab | ✅ Native browser tab | ✅ Any browser | **Zero install** | None | Live official `pathofexile.com/trade2` |
+| **Exiled Exchange 2** | ⚠️ Fragile under Gamescope | ⚠️ Needs XWayland / workarounds | ❌ No console | Electron desktop app | Optional | Official Trade2 API |
+| **PoE Overlay II (Overwolf)** | ❌ Windows-centric | ❌ Unsupported | ❌ No | Heavy Overwolf client | Optional | Official Trade2 + ads |
+| **Decky Loader (`ExileDeck`)** | ⚠️ Breaks on SteamOS updates | ❌ SteamOS only | ❌ No | Root/Decky plugin | Depends on build | Varies |
 
 ---
 
@@ -22,16 +33,29 @@ Instead of fighting overlays, **Path of Exile 2's official trade site (`pathofex
 
 ### Option A: One-Command Desktop Launcher (SteamOS / Linux)
 
-Run in Konsole (Desktop Mode) or any Linux terminal:
-
+**Install the flagship Trade Search shortcut (default):**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/WendongAI/poe2-steamdeck-trade-helper/main/install-deck-shortcut.sh | bash
 ```
 
+**Install the Top 3 daily mapping shortcuts at once (Trade Search + Waystone Map Regex + Weapon DPS Calculator):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/WendongAI/poe2-steamdeck-trade-helper/main/install-deck-shortcut.sh | bash -s -- --all
+```
+
+**Or install a single companion tool shortcut (`trade`, `regex`, `dps`, `price`, `anoint`, `runes`, `budget`):**
+```bash
+# Waystone & Map Regex Generator (with 50-char console/controller guard)
+curl -fsSL https://raw.githubusercontent.com/WendongAI/poe2-steamdeck-trade-helper/main/install-deck-shortcut.sh | bash -s -- --tool regex
+
+# Weapon DPS Calculator (Iron Rune + Quality comparison)
+curl -fsSL https://raw.githubusercontent.com/WendongAI/poe2-steamdeck-trade-helper/main/install-deck-shortcut.sh | bash -s -- --tool dps
+```
+
 What the script does (100% transparent — inspect [`install-deck-shortcut.sh`](./install-deck-shortcut.sh) before running):
-1. Detects your installed browser (Firefox, Google Chrome, Brave, Microsoft Edge, or Flatpak browser)
-2. Creates a clean `.desktop` launcher at `~/.local/share/applications/poe2-trade-helper.desktop` opening `https://poe2budget.com/poe2-trade-search`
-3. Prints the 2-click step to add it inside **Steam → Games → Add a Non-Steam Game…** so it runs side-by-side with PoE2 in **Gaming Mode**
+1. Detects your installed browser (Chrome, Brave, Edge, Chromium, Firefox, or Flatpak browser)
+2. Creates clean `.desktop` launcher(s) in `~/.local/share/applications/` opening the selected tool in `--app` kiosk mode (no bulky browser chrome)
+3. Prints the 2-click step to add them inside **Steam → Games → Add a Non-Steam Game…** so they run side-by-side with PoE2 in **Gaming Mode**
 
 ### Option B: Manual Gaming Mode Setup (No Terminal Needed)
 
@@ -49,6 +73,20 @@ What the script does (100% transparent — inspect [`install-deck-shortcut.sh`](
 
 ---
 
+## Complete 7-Tool Zero-Install PoE2 1.0 Suite (Steam Deck Tested)
+
+| Tool | Direct URL | Best For on Steam Deck / Linux |
+| --- | --- | --- |
+| **Trade Search Filter Builder** | [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search) | Build official Trade2 `Count ≥ N` queries by slot chips (no typing) or `Ctrl+C` item paste |
+| **Waystone & Map Regex Generator** | [poe2budget.com/poe2-map-regex](https://poe2budget.com/poe2-map-regex) | Filter rippy Waystone mods with a built-in **50-character console/controller limit** counter |
+| **Weapon DPS Calculator** | [poe2budget.com/poe2-dps-calculator](https://poe2budget.com/poe2-dps-calculator) | Calculate total Physical / Elemental / Chaos DPS and compare Iron Rune or 20% Quality upgrades |
+| **Item Affix Reader & Price Checker** | [poe2budget.com/poe2-price-checker](https://poe2budget.com/poe2-price-checker) | Parse copied PoE2 1.0 item text locally against the official stat dictionary and jump straight to live Trade2 |
+| **Amulet Anointment & Liquid Emotion Lookup** | [poe2budget.com/poe2-anointment-list](https://poe2budget.com/poe2-anointment-list) | Forward passive search + **reverse recipe finder** ("what can I anoint with the 3 Liquid Emotions I own?") |
+| **Runes & Soul Cores Reference** | [poe2budget.com/poe2-runes-and-soul-cores](https://poe2budget.com/poe2-runes-and-soul-cores) | Fast lookup of weapon, armour, and talisman socketable modifiers |
+| **Build Gear Budget Planner** | [poe2budget.com/poe2-build-budget](https://poe2budget.com/poe2-build-budget) | Plan slot-by-slot upgrade order and manual currency caps before spending Divines/Exalts |
+
+---
+
 ## How to Price-Check on Controller or Docked Keyboard
 
 ### 1. Controller-Friendly (No Typing Stat Names)
@@ -60,17 +98,27 @@ Use **Search by Slot & Stats** on [poe2budget.com/poe2-trade-search](https://poe
 
 ### 2. Docked / Desktop Mode (`Ctrl+C` Item Paste)
 - Hover any rare or unique item in PoE2 and press `Ctrl+C`
-- Switch to **Paste Item Text** on [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search) and paste
-- Parses 100% locally in your browser against the official PoE2 1.0 stat dictionary (nothing uploaded, never invents fake prices)
+- Switch to **Paste Item Text** on [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search) or [poe2budget.com/poe2-price-checker](https://poe2budget.com/poe2-price-checker) and paste
+- Parses **100% locally in your browser** against the official PoE2 1.0 stat dictionary (nothing uploaded, never invents fake prices)
 
 ---
 
-## Companion Zero-Install PoE2 1.0 Tools (Steam Deck Tested)
+## Frequently Asked Questions
 
-- **Trade Search Filter Builder:** [https://poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search)
-- **Map & Waystone Regex Generator** *(includes 50-character console/controller warning)*: [https://poe2budget.com/poe2-map-regex](https://poe2budget.com/poe2-map-regex)
-- **Weapon DPS Calculator:** [https://poe2budget.com/poe2-dps-calculator](https://poe2budget.com/poe2-dps-calculator)
-- **1.0 Anointment List & Oil Recipes:** [https://poe2budget.com/poe2-anointment-list](https://poe2budget.com/poe2-anointment-list)
+**Is this a free Awakened PoE Trade / Exiled Exchange 2 alternative for Path of Exile 2 1.0?**  
+Yes — for players on Steam Deck, Linux Wayland/Gamescope, macOS, or anyone who wants zero desktop overlays. Instead of injecting an Electron overlay, it translates your item affixes or slot picks directly into a live `pathofexile.com/trade2` search URL.
+
+**Does it require Decky Loader, Overwolf, Electron, or a Path of Exile login?**  
+No. Everything runs client-side in your normal browser with zero login, zero cookies required for parsing, and zero game-file modification.
+
+**Why does the Waystone Regex tool show a 50-character warning?**  
+PoE2's stash search bar enforces a strict character cap (and console/Steam Deck virtual keyboards make long regexes painful to edit). The [Waystone Regex Generator](https://poe2budget.com/poe2-map-regex) compresses patterns and flags when your string crosses safe bounds.
+
+**Does PoE2 Budget show estimated or cached prices?**  
+No. It never fabricates or caches stale prices. Every check hands off to the live official Path of Exile 2 Trade2 site with your exact stat IDs and relaxed value floors so you see real current listings.
+
+**Is PoE2 Budget completely free?**  
+All 7 tools are free with unlimited single-item price checks, slot searches, Waystone regexes, DPS calculations, and anointment lookups. There is only an optional one-time **$3.99 Pro** upgrade for power traders who want multi-item batch dump-tab pasting.
 
 ---
 
