@@ -77,12 +77,12 @@ What the script does (100% transparent — inspect [`install-deck-shortcut.sh`](
 
 | Tool | Direct URL | Best For on Steam Deck / Linux |
 | --- | --- | --- |
-| **Trade Search Filter Builder** | [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search) | Build official Trade2 `Count ≥ N` queries by slot chips (no typing) or `Ctrl+C` item paste |
+| **Trade Search Filter Builder** | [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search) | Build official Trade2 `Count ≥ N` queries by slot chips (no typing), save multi-slot **My Build Watchlist** (3 free locally), or beam searches straight to your phone via **Offline Phone QR Handoff** |
 | **Waystone & Map Regex Generator** | [poe2budget.com/poe2-map-regex](https://poe2budget.com/poe2-map-regex) | Filter rippy Waystone mods with a built-in **50-character console/controller limit** counter |
 | **Weapon DPS Calculator** | [poe2budget.com/poe2-dps-calculator](https://poe2budget.com/poe2-dps-calculator) | Calculate total Physical / Elemental / Chaos DPS and compare Iron Rune or 20% Quality upgrades |
 | **Item Affix Reader & Price Checker** | [poe2budget.com/poe2-price-checker](https://poe2budget.com/poe2-price-checker) | Parse copied PoE2 1.0 item text locally against the official stat dictionary and jump straight to live Trade2 |
 | **Amulet Anointment & Liquid Emotion Lookup** | [poe2budget.com/poe2-anointment-list](https://poe2budget.com/poe2-anointment-list) | Forward passive search + **reverse recipe finder** ("what can I anoint with the 3 Liquid Emotions I own?") |
-| **Runes & Soul Cores Reference** | [poe2budget.com/poe2-runes-and-soul-cores](https://poe2budget.com/poe2-runes-and-soul-cores) | Fast lookup of weapon, armour, and talisman socketable modifiers |
+| **Runes & Soul Cores Socket Calculator** | [poe2budget.com/poe2-runes-and-soul-cores](https://poe2budget.com/poe2-runes-and-soul-cores) | Interactive **1 / 2 / 3-socket comparison calculator** powered by 319 verified `ModRunes.lua` entries (exact pDPS/eDPS delta + Soul Core `Limit 1` rule) |
 | **Build Gear Budget Planner** | [poe2budget.com/poe2-build-budget](https://poe2budget.com/poe2-build-budget) | Plan slot-by-slot upgrade order and manual currency caps before spending Divines/Exalts |
 
 ---
@@ -100,6 +100,13 @@ Use **Search by Slot & Stats** on [poe2budget.com/poe2-trade-search](https://poe
 - Hover any rare or unique item in PoE2 and press `Ctrl+C`
 - Switch to **Paste Item Text** on [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search) or [poe2budget.com/poe2-price-checker](https://poe2budget.com/poe2-price-checker) and paste
 - Parses **100% locally in your browser** against the official PoE2 1.0 stat dictionary (nothing uploaded, never invents fake prices)
+
+### 3. New in v1.2.0: Offline Phone QR Handoff & My Build Watchlist (Zero Popups on Steam Deck)
+Gamescope's embedded browser often blocks new-tab popups or makes logging into `pathofexile.com/trade2` tedious on a controller. On [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search):
+- Tap **Phone QR (Steam Deck)** right next to **Open Official Trade** — renders a **100% offline client-side SVG QR code** (zero third-party QR API calls)
+- Point your phone camera at the Steam Deck screen to open the exact live `pathofexile.com/trade2` query (or short sync link for complex queries) on your phone, where you stay logged in for 1-tap trade whispers
+- Or tap **Copy Trade Link** / **+ Save to Watchlist** to store up to **3 free recurring upgrade searches** locally in your browser
+- Full walkthrough: [`docs/steam-deck-qr-handoff.md`](./docs/steam-deck-qr-handoff.md)
 
 ---
 
