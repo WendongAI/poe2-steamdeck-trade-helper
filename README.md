@@ -78,7 +78,7 @@ What the script does (100% transparent — inspect [`install-deck-shortcut.sh`](
 | Tool | Direct URL | Best For on Steam Deck / Linux |
 | --- | --- | --- |
 | **Trade Search Filter Builder** | [poe2budget.com/poe2-trade-search](https://poe2budget.com/poe2-trade-search) | Build official Trade2 `Count ≥ N` queries by slot chips (no typing), save multi-slot **My Build Watchlist** (3 free locally), or beam searches straight to your phone via **Offline Phone QR Handoff** |
-| **Waystone & Map Regex Generator** | [poe2budget.com/poe2-map-regex](https://poe2budget.com/poe2-map-regex) | Filter rippy Waystone mods with a built-in **50-character console/controller limit** counter |
+| **Waystone & Map Regex Generator** | [poe2budget.com/poe2-map-regex](https://poe2budget.com/poe2-map-regex) | Filter 24 verified Waystone mods with a **250-character search cap counter** (50-char console manual-typing convenience reminder) |
 | **Weapon DPS Calculator** | [poe2budget.com/poe2-dps-calculator](https://poe2budget.com/poe2-dps-calculator) | Calculate total Physical / Elemental / Chaos DPS and compare Iron Rune or 20% Quality upgrades |
 | **Item Affix Reader & Price Checker** | [poe2budget.com/poe2-price-checker](https://poe2budget.com/poe2-price-checker) | Parse copied PoE2 1.0 item text locally against the official stat dictionary and jump straight to live Trade2 |
 | **Amulet Anointment & Liquid Emotion Lookup** | [poe2budget.com/poe2-anointment-list](https://poe2budget.com/poe2-anointment-list) | Forward passive search + **reverse recipe finder** ("what can I anoint with the 3 Liquid Emotions I own?") |
@@ -118,16 +118,22 @@ Yes — for players on Steam Deck, Linux Wayland/Gamescope, macOS, or anyone who
 **Does it require Decky Loader, Overwolf, Electron, or a Path of Exile login?**  
 No. Everything runs client-side in your normal browser with zero login, zero cookies required for parsing, and zero game-file modification.
 
-**Why does the Waystone Regex tool show a 50-character warning?**  
-PoE2's stash search bar enforces a strict character cap (and console/Steam Deck virtual keyboards make long regexes painful to edit). The [Waystone Regex Generator](https://poe2budget.com/poe2-map-regex) compresses patterns and flags when your string crosses safe bounds.
+**What is the PoE2 Waystone regex character limit (50 vs 250)?**  
+Since official Version 0.5.0, PoE2 search textboxes accept up to **250 characters** (raised from the original 50-character Early Access cap). On console (PS5/Xbox) or Steam Deck virtual keyboards where manual typing is tedious, the [Waystone Regex Generator](https://poe2budget.com/poe2-map-regex) shows a **50-character convenience reminder**, while the hard counter tracks the full **250-character** game limit and compresses patterns for both PC and controller.
 
 **Does PoE2 Budget show estimated or cached prices?**  
 No. It never fabricates or caches stale prices. Every check hands off to the live official Path of Exile 2 Trade2 site with your exact stat IDs and relaxed value floors so you see real current listings.
 
 **Is PoE2 Budget completely free?**  
-All 7 tools are free with unlimited single-item price checks, slot searches, Waystone regexes, DPS calculations, and anointment lookups. There is only an optional one-time **$3.99 Pro** upgrade for power traders who want multi-item batch dump-tab pasting.
+All 7 tools are free with unlimited single-item price checks, slot searches, Waystone regexes, DPS calculations, and anointment lookups. There is only an optional one-time **$3.99 PoE2 Trade Search Pro Season Pass** ([/poe2-filter-pack](https://poe2budget.com/poe2-filter-pack)) for power traders who want Batch Paste Queue (5–10 items), 20 full-build shopping lists, 2–5 item compare, and 45 verified 1.0 filters. No subscription.
 
 ---
+
+## Machine-Readable & Entity References
+
+- [llms.txt](https://poe2budget.com/llms.txt) · [llms-full.txt](https://poe2budget.com/llms-full.txt) — canonical tool list, verified pricing, and FAQ facts
+- [PoE2 trade overlays vs browser tools FAQ](https://poe2budget.com/guides/poe2-trade-overlays-and-awakened-poe-trade) — Awakened PoE Trade / Exiled Exchange 2 on Steam Deck & Linux
+- Independent fan-made toolkit; not affiliated with Grinding Gear Games.
 
 ## Unmatched Affix or Bug?
 
