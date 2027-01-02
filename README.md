@@ -45,7 +45,7 @@ curl -fsSL https://raw.githubusercontent.com/WendongAI/poe2-steamdeck-trade-help
 
 **Or install a single companion tool shortcut (`trade`, `regex`, `dps`, `price`, `anoint`, `runes`, `budget`):**
 ```bash
-# Waystone & Map Regex Generator (with 50-char console/controller guard)
+# Waystone & Map Regex Generator (250-char game cap, 50-char controller tip)
 curl -fsSL https://raw.githubusercontent.com/WendongAI/poe2-steamdeck-trade-helper/main/install-deck-shortcut.sh | bash -s -- --tool regex
 
 # Weapon DPS Calculator (Iron Rune + Quality comparison)
@@ -107,6 +107,11 @@ Gamescope's embedded browser often blocks new-tab popups or makes logging into `
 - Point your phone camera at the Steam Deck screen to open the exact live `pathofexile.com/trade2` query (or short sync link for complex queries) on your phone, where you stay logged in for 1-tap trade whispers
 - Or tap **Copy Trade Link** / **+ Save to Watchlist** to store up to **3 free recurring upgrade searches** locally in your browser
 - Full walkthrough: [`docs/steam-deck-qr-handoff.md`](./docs/steam-deck-qr-handoff.md)
+
+### 4. New in v1.3.0: Interactive Class Launchers, ilvl Breakpoints & Wyvern Reference
+- **Class Ascendancy & Weapon Trade Launchers:** One-click pre-filled official Trade2 filters for [Mercenary](https://poe2budget.com/guides/poe2-mercenary), [Witch](https://poe2budget.com/guides/poe2-witch), [Sorceress](https://poe2budget.com/guides/poe2-sorceress), and [Shadow (1.0)](https://poe2budget.com/guides/poe2-shadow), plus the [All 10 Classes 1.0 Hub](https://poe2budget.com/guides/poe2-new-classes)
+- **Endgame Mechanics Quick Cards:** [Wyvern Druid 6-Skill & Talisman Card](https://poe2budget.com/guides/poe2-wyvern-druid), [Interactive Item Level (50/65/74/75/78/81/82) Breakpoints](https://poe2budget.com/guides/poe2-item-level-and-affix-tiers), and [Rare Item Rarity Cap Quick-Answer Card](https://poe2budget.com/items/rare-items)
+- Full quick reference: [`docs/poe2-1.0-class-ilvl-rarity-reference.md`](./docs/poe2-1.0-class-ilvl-rarity-reference.md)
 
 ---
 
